@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  ml-training:
+    build: .
+    container_name: ml-training-container
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+      - ./config:/app/config
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT:-local}
+      - PYTHONPATH=/app
+    command: python Models/train.py --config config/local.yaml
+    networks:
+      - ml-network
+
+  ml-inference:
+    build: .
+    container_name: ml-inference-container
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+      - ./config:/app/config
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT:-local}
+      - PYTHONPATH=/app
+    command: python Models/inference.py --mode batch --input data/03-features/test.csv
+    networks:
+      - ml-network
+    depends_on:
+      - ml-training
+
+networks:
+  ml-network:
+    driver: bridge
+

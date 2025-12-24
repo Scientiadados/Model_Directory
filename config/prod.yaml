@@ -1,0 +1,36 @@
+# Production configuration
+environment: production
+debug: false
+
+# Data paths
+data:
+  raw_dir: "data/01-raw"
+  preprocessed_dir: "data/02-preprocessed"
+  features_dir: "data/03-features"
+  predictions_dir: "data/04-predictions"
+
+# Model configuration
+model:
+  name: "production_model"
+  random_seed: 42
+  train_split: 0.8
+  validation_split: 0.1
+  test_split: 0.1
+
+# Training parameters
+training:
+  batch_size: 64
+  epochs: 50
+  learning_rate: 0.0001
+  early_stopping_patience: 10
+
+# Logging
+logging:
+  level: "INFO"
+  log_dir: "logs"
+
+# Feature engineering
+features:
+  feature_selection: true
+  scaling: true
+
